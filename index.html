@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভূমি মন্ত্রণালয় অটোমেশন</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap');
+        
+        body 
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+        
+        .bg-gradient-green {
+            background: linear-gradient(135deg, #065f46, #047857);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background-color: #064e3b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white">
+        <!-- Top Strip - Date and Language -->
+        <div class="bg-green-800 py-2">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between">
+                    <!-- Center - Date -->
+                    <div class="text-center flex-1 hidden sm:block">
+                        <div class="text-white text-xs sm:text-sm">
+                            সোমবার, ২০ আশ্বিন ১৪৩২, ৬ অক্টোবর ২০২৫
+                        </div>
+                    </div>
+                    
+                    <!-- Right - Language Toggle -->
+                    <div class="flex items-center">
+                        <span class="text-white text-xs sm:text-sm px-1 sm:px-2">বাং</span>
+                        <div class="w-px h-3 sm:h-4 bg-white mx-1"></div>
+                        <span class="bg-green-600 text-white text-xs sm:text-sm px-1 sm:px-2 rounded">EN</span>
+                    </div>
+                </div>
+                
+                <!-- Mobile Date -->
+                <div class="text-center sm:hidden mt-1">
+                    <div class="text-white text-xs">
+                        সোমবার, ২০ আশ্বিন ১৪৩২, ৬ অক্টোবর ২০২৫
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Strip - Main Navigation -->
+        <div class="bg-white py-2 sm:py-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between">
+                    <!-- Left Side - Logos and Ministry Name -->
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <!-- Bangladesh Emblem -->
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-red-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                            <div class="w-4 h-4 sm:w-6 sm:h-6 bg-yellow-400 rounded-full"></div>
+                        </div>
+                        
+                        <!-- Square Logo with 4 icons -->
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 grid grid-cols-2 gap-0.5 sm:gap-1">
+                            <div class="bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-home text-green-600 text-xs sm:text-sm"></i>
+                            </div>
+                            <div class="bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-wifi text-blue-600 text-xs sm:text-sm"></i>
+                            </div>
+                            <div class="bg-orange-100 flex items-center justify-center">
+                                <span class="text-orange-600 font-bold text-xs sm:text-sm">t</span>
+                            </div>
+                            <div class="bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-microchip text-blue-600 text-xs sm:text-sm"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Ministry Text -->
+                        <div class="hidden md:block">
+                            <div class="text-sm sm:text-lg font-bold text-gray-800">
+                                জনবান্ধব ভূমিসেবা <span class="text-green-600">অটোমেশন</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-600">
+                                স্বচ্ছতার সাথে ভূমি সেবা
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Ministry Text -->
+                        <div class="block md:hidden">
+                            <div class="text-xs font-bold text-gray-800">
+                                ভূমিসেবা <span class="text-green-600">অটোমেশন</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - Navigation -->
+                    <nav class="hidden lg:flex items-center space-x-4 xl:space-x-8">
+                        <a href="#" class="text-gray-800 hover:text-green-600 font-medium text-sm xl:text-base">হোম</a>
+                        
+                        <!-- About Us Dropdown -->
+                        <div class="relative group">
+                            <a href="#" class="text-gray-800 hover:text-green-600 font-medium flex items-center text-sm xl:text-base cursor-pointer">
+                                আমাদের সম্পর্কে <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </a>
+                            <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="py-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">ভূমি মন্ত্রণালয়</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">মিশন ও ভিশন</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">সংগঠন কাঠামো</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">নীতিমালা</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Information Dropdown -->
+                        <div class="relative group">
+                            <a href="#" class="text-gray-800 hover:text-green-600 font-medium flex items-center text-sm xl:text-base cursor-pointer">
+                                জ্ঞাতব্য <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </a>
+                            <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="py-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">নোটিশ</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">সংবাদ</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">প্রেস রিলিজ</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">সার্কুলার</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="text-gray-800 hover:text-green-600 font-medium text-sm xl:text-base">ম্যানুয়াল</a>
+                        
+                        <!-- Login Dropdown -->
+                        <div class="relative group">
+                            <button class="bg-green-800 text-white px-3 xl:px-6 py-1 xl:py-2 rounded-full hover:bg-green-900 font-medium flex items-center text-sm xl:text-base">
+                                লগইন <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="py-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">ব্যবহারকারী লগইন</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">রেজিস্ট্রেশন</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600">পাসওয়ার্ড রিসেট</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden bg-green-800 text-white px-3 py-1 rounded text-sm" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Navigation Menu -->
+                <div id="mobile-menu" class="lg:hidden hidden mt-4 pb-4 border-t border-gray-200">
+                    <nav class="flex flex-col space-y-2 pt-4">
+                        <a href="#" class="text-gray-800 hover:text-green-600 font-medium py-2">হোম</a>
+                        
+                        <!-- Mobile About Us -->
+                        <div class="relative">
+                            <a href="#" class="text-gray-800 hover:text-green-600 font-medium py-2 flex items-center justify-between cursor-pointer" onclick="toggleMobileSubmenu('about-mobile')">
+                                আমাদের সম্পর্কে <i class="fas fa-chevron-down ml-1 text-xs" id="about-arrow"></i>
+                            </a>
+                            <div id="about-mobile" class="hidden ml-4 mt-2 space-y-2">
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">ভূমি মন্ত্রণালয়</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">মিশন ও ভিশন</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">সংগঠন কাঠামো</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">নীতিমালা</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Information -->
+                        <div class="relative">
+                            <a href="#" class="text-gray-800 hover:text-green-600 font-medium py-2 flex items-center justify-between cursor-pointer" onclick="toggleMobileSubmenu('info-mobile')">
+                                জ্ঞাতব্য <i class="fas fa-chevron-down ml-1 text-xs" id="info-arrow"></i>
+                            </a>
+                            <div id="info-mobile" class="hidden ml-4 mt-2 space-y-2">
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">নোটিশ</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">সংবাদ</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">প্রেস রিলিজ</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1">সার্কুলার</a>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="text-gray-800 hover:text-green-600 font-medium py-2">ম্যানুয়াল</a>
+                        
+                        <!-- Mobile Login -->
+                        <div class="relative">
+                            <button class="bg-green-800 text-white px-4 py-2 rounded-full hover:bg-green-900 font-medium text-left w-full flex items-center justify-between" onclick="toggleMobileSubmenu('login-mobile')">
+                                লগইন <i class="fas fa-chevron-down ml-1 text-xs" id="login-arrow"></i>
+                            </button>
+                            <div id="login-mobile" class="hidden mt-2 space-y-2">
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1 ml-4">ব্যবহারকারী লগইন</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1 ml-4">রেজিস্ট্রেশন</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-green-600 py-1 ml-4">পাসওয়ার্ড রিসেট</a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="py-8 sm:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-64 sm:min-h-96">
+                <!-- Left Panel - Carousel -->
+                <div class="relative overflow-hidden rounded-lg lg:rounded-l-lg lg:rounded-r-none h-64 sm:h-80 lg:h-full">
+                    <!-- Carousel Container -->
+                    <div class="relative h-full">
+                        <!-- Slide 1: Rice Fields -->
+                        <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100">
+                            <div class="bg-gradient-to-br from-green-300 via-green-400 to-green-600 h-full relative">
+                                <!-- Rice field paths pattern -->
+                                <div class="absolute inset-0 opacity-80">
+                                    <!-- Curved paths -->
+                                    <div class="absolute top-4 left-8 w-64 h-1 bg-yellow-200 rounded-full transform rotate-12"></div>
+                                    <div class="absolute top-16 left-4 w-48 h-1 bg-yellow-200 rounded-full transform -rotate-6"></div>
+                                    <div class="absolute top-28 left-12 w-56 h-1 bg-yellow-200 rounded-full transform rotate-45"></div>
+                                    <div class="absolute top-40 left-8 w-40 h-1 bg-yellow-200 rounded-full transform -rotate-12"></div>
+                                    <div class="absolute top-52 left-16 w-60 h-1 bg-yellow-200 rounded-full transform rotate-20"></div>
+                                    <div class="absolute top-64 left-6 w-44 h-1 bg-yellow-200 rounded-full transform -rotate-30"></div>
+                                    <div class="absolute top-76 left-10 w-52 h-1 bg-yellow-200 rounded-full transform rotate-60"></div>
+                                    
+                                    <!-- Person figure -->
+                                    <div class="absolute top-20 left-16 w-3 h-8 bg-red-600 rounded-full transform rotate-12"></div>
+                                </div>
+                                
+                                <!-- Text Overlay -->
+                                <div class="absolute top-4 left-4 sm:top-8 sm:left-8">
+                                    <div class="text-green-800 font-bold text-sm sm:text-lg mb-2">অটোমেশন ভূমি ব্যবস্থাপনার</div>
+                                    <div class="text-orange-600 font-bold text-sm sm:text-lg">সমন্বিত সফটওয়্যার</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2: Rural Village -->
+                        <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                            <div class="bg-gradient-to-br from-blue-300 via-green-400 to-yellow-400 h-full relative">
+                                <!-- Village elements -->
+                                <div class="absolute inset-0 opacity-80">
+                                    <!-- Houses -->
+                                    <div class="absolute bottom-16 left-12 w-8 h-6 bg-red-500 rounded-t transform rotate-45"></div>
+                                    <div class="absolute bottom-20 left-20 w-6 h-5 bg-orange-500 rounded-t"></div>
+                                    <div class="absolute bottom-18 left-28 w-7 h-6 bg-green-500 rounded-t transform rotate-12"></div>
+                                    
+                                    <!-- Trees -->
+                                    <div class="absolute bottom-12 left-8 w-4 h-12 bg-green-700 rounded-full"></div>
+                                    <div class="absolute bottom-14 left-24 w-3 h-10 bg-green-800 rounded-full"></div>
+                                    <div class="absolute bottom-10 left-32 w-5 h-14 bg-green-600 rounded-full"></div>
+                                    
+                                    <!-- Paths -->
+                                    <div class="absolute bottom-8 left-4 w-32 h-1 bg-yellow-200 rounded-full transform rotate-6"></div>
+                                    <div class="absolute bottom-6 left-16 w-24 h-1 bg-yellow-300 rounded-full transform -rotate-12"></div>
+                                </div>
+                                
+                                <!-- Text Overlay -->
+                                <div class="absolute top-4 left-4 sm:top-8 sm:left-8">
+                                    <div class="text-green-800 font-bold text-sm sm:text-lg mb-2">ডিজিটাল ভূমি ব্যবস্থাপনা</div>
+                                    <div class="text-orange-600 font-bold text-sm sm:text-lg">আধুনিক প্রযুক্তি</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 3: Modern Technology -->
+                        <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+                            <div class="bg-gradient-to-br from-purple-300 via-blue-400 to-green-500 h-full relative">
+                                <!-- Tech elements -->
+                                <div class="absolute inset-0 opacity-80">
+                                    <!-- Circuit patterns -->
+                                    <div class="absolute top-8 left-12 w-16 h-1 bg-blue-300 rounded-full"></div>
+                                    <div class="absolute top-16 left-8 w-12 h-1 bg-purple-300 rounded-full transform rotate-45"></div>
+                                    <div class="absolute top-24 left-16 w-20 h-1 bg-green-300 rounded-full transform -rotate-30"></div>
+                                    <div class="absolute top-32 left-6 w-14 h-1 bg-blue-400 rounded-full transform rotate-60"></div>
+                                    
+                                    <!-- Digital elements -->
+                                    <div class="absolute top-20 left-20 w-4 h-4 bg-white rounded-full opacity-60"></div>
+                                    <div class="absolute top-28 left-24 w-3 h-3 bg-yellow-300 rounded-full opacity-70"></div>
+                                    <div class="absolute top-36 left-18 w-2 h-2 bg-green-400 rounded-full opacity-80"></div>
+                                    
+                                    <!-- Network lines -->
+                                    <div class="absolute top-16 left-16 w-1 h-12 bg-blue-200 transform rotate-12"></div>
+                                    <div class="absolute top-20 left-28 w-1 h-8 bg-purple-200 transform -rotate-45"></div>
+                                </div>
+                                
+                                <!-- Text Overlay -->
+                                <div class="absolute top-4 left-4 sm:top-8 sm:left-8">
+                                    <div class="text-green-800 font-bold text-sm sm:text-lg mb-2">স্মার্ট ভূমি সেবা</div>
+                                    <div class="text-orange-600 font-bold text-sm sm:text-lg">অনলাইন প্ল্যাটফর্ম</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel dots -->
+                    <div class="absolute bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                        <div class="carousel-dot w-2 h-2 bg-green-800 rounded-full cursor-pointer transition-all duration-300"></div>
+                        <div class="carousel-dot w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300"></div>
+                        <div class="carousel-dot w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300"></div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel - Call Information -->
+                <div class="bg-white rounded-lg lg:rounded-r-lg lg:rounded-l-none relative flex items-center justify-center min-h-64 sm:min-h-96">
+                    <!-- National Martyrs' Memorial (Jatiyo Smriti Soudho) outline -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                        <svg width="200" height="240" viewBox="0 0 200 240" class="text-gray-300">
+                            <!-- Smooth continuous triangular outline -->
+                            <path d="M 100 220 L 60 200 L 60 180 L 70 160 L 70 140 L 80 120 L 80 100 L 90 80 L 90 60 L 95 40 L 95 20 L 100 0 M 100 220 L 140 200 L 140 180 L 130 160 L 130 140 L 120 120 L 120 100 L 110 80 L 110 60 L 105 40 L 105 20 L 100 0" 
+                                  stroke="currentColor" 
+                                  stroke-width="1" 
+                                  fill="none"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Text Content -->
+                    <div class="text-center relative z-10 px-4 sm:px-8">
+                        <h1 class="text-lg sm:text-2xl font-bold text-gray-800 mb-4">ভূমি সেবা সহায়তার জন্য</h1>
+                        <div class="text-4xl sm:text-7xl font-bold text-green-800 mb-2">১৬১২২</div>
+                        <p class="text-xs sm:text-sm text-gray-600">সকাল ৯টা থেকে বিকাল ৫টা</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-8 sm:py-16 bg-white relative">
+        <!-- Background map pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-2xl sm:text-4xl font-bold text-center text-green-800 mb-8 sm:mb-12">ভূমি সংক্রান্ত সেবা</h2>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-7xl mx-auto">
+                <!-- Service Cards -->
+                <div class="service-card bg-white border-t-8 border-teal-700 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-teal-600 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-fingerprint text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">মিউটেশন</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-blue-600 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-orange-500 rounded-sm flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">৳</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি উন্নয়ন কর</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-cyan-500 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-green-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-home text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি রেকর্ড ও ম্যাপ</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-pink-500 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-red-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি অধিগ্রহণ ও হুকুমদখল</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-red-500 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-red-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-file-contract text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ইজারা ও বন্দোবস্ত</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-purple-600 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-blue-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-database text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি প্রশাসন ব্যবস্থাপনা</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-teal-700 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-red-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-gavel text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি রাজস্ব মামলা</h3>
+                </div>
+                
+                <div class="service-card bg-white border-t-8 border-blue-600 p-4 sm:p-6 rounded-lg text-center shadow-sm">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <div class="w-8 h-8 bg-red-500 rounded-sm flex items-center justify-center">
+                            <i class="fas fa-building text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-gray-800">ভূমি তথ্য ব্যাংক</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Banner -->
+    <section class="py-8 bg-green-800">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl text-white font-semibold">
+                রাজউক পূর্বাচল নতুন শহর প্রকল্পের সকল মৌজার সমন্বিত তথ্য
+            </h3>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-8 sm:py-16 bg-gray-100 relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+                <!-- Left Side - FAQ Content -->
+                <div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-green-800 mb-8 sm:mb-12">সচরাচর জিজ্ঞাসা</h2>
+                    
+                    <div class="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+                        <!-- FAQ Item 1 - Collapsed -->
+                        <div class="faq-item bg-green-800 text-white p-4 sm:p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors" onclick="toggleFAQ(0)">
+                            <span class="text-sm sm:text-lg">পাসওয়ার্ড ভুলে গেলে কি নতুন করে রেজিস্ট্রেশন করতে হবে?</span>
+                            <i class="fas fa-plus text-lg sm:text-xl"></i>
+                        </div>
+                        
+                        <!-- FAQ Item 2 - Collapsed -->
+                        <div class="faq-item bg-green-800 text-white p-4 sm:p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors" onclick="toggleFAQ(1)">
+                            <span class="text-sm sm:text-lg">ভূমি সেবা হটলাইন নম্বর কোনটি?</span>
+                            <i class="fas fa-plus text-lg sm:text-xl"></i>
+                        </div>
+                        
+                        <!-- FAQ Item 3 - Collapsed -->
+                        <div class="faq-item bg-green-800 text-white p-4 sm:p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors" onclick="toggleFAQ(2)">
+                            <span class="text-sm sm:text-lg">কখন প্রোফাইলের অগ্রগতি ১০০% হবে?</span>
+                            <i class="fas fa-plus text-lg sm:text-xl"></i>
+                        </div>
+                        
+                        <!-- FAQ Item 4 - Collapsed -->
+                        <div class="faq-item bg-green-800 text-white p-4 sm:p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors" onclick="toggleFAQ(3)">
+                            <span class="text-sm sm:text-lg">নিবন্ধন করার জন্য কি কোন নির্দিষ্ট সময়সীমা রয়েছে?</span>
+                            <i class="fas fa-plus text-lg sm:text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-green-800 text-white px-8 py-3 rounded-lg hover:bg-green-900 transition-colors">
+                        আরো
+                    </button>
+                </div>
+                
+                <!-- Right Side - Background Elements -->
+                <div class="relative hidden lg:block">
+                    <!-- Large Question Mark -->
+                    <div class="absolute top-20 right-0 text-green-800 opacity-30">
+                        <i class="fas fa-question text-6xl xl:text-9xl"></i>
+                    </div>
+                    
+                    <!-- Bangladesh Map Outline (faint) -->
+                    <div class="absolute top-32 right-8 opacity-10">
+                        <svg width="150" height="90" viewBox="0 0 200 120" class="text-gray-400 xl:w-[200px] xl:h-[120px]">
+                            <path d="M 20 60 Q 40 40 60 50 Q 80 45 100 55 Q 120 50 140 45 Q 160 40 180 50 Q 190 60 180 70 Q 160 80 140 75 Q 120 80 100 70 Q 80 75 60 70 Q 40 80 20 70 Q 10 60 20 60" 
+                                  stroke="currentColor" 
+                                  stroke-width="1" 
+                                  fill="none"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Small Question Marks -->
+                    <div class="absolute top-40 right-16 text-gray-300 opacity-20">
+                        <i class="fas fa-question text-xl xl:text-2xl"></i>
+                    </div>
+                    <div class="absolute top-60 right-24 text-gray-300 opacity-15">
+                        <i class="fas fa-question text-lg xl:text-xl"></i>
+                    </div>
+                    <div class="absolute top-80 right-12 text-gray-300 opacity-20">
+                        <i class="fas fa-question text-sm xl:text-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Illustration -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-green-200 via-yellow-200 to-green-300 h-64 rounded-lg relative overflow-hidden">
+                <!-- Farmer and oxen -->
+                <div class="absolute bottom-8 left-16">
+                    <div class="w-8 h-8 bg-blue-500 rounded-full"></div>
+                    <div class="w-6 h-12 bg-red-500 rounded absolute bottom-0 left-1"></div>
+                </div>
+                
+                <!-- Oxen -->
+                <div class="absolute bottom-4 left-8">
+                    <div class="w-12 h-8 bg-gray-600 rounded"></div>
+                </div>
+                <div class="absolute bottom-4 left-20">
+                    <div class="w-12 h-8 bg-gray-700 rounded"></div>
+                </div>
+                
+                <!-- Trees and fields -->
+                <div class="absolute bottom-8 right-16 w-6 h-16 bg-green-700 rounded-full"></div>
+                <div class="absolute bottom-12 right-8 w-4 h-12 bg-green-800 rounded-full"></div>
+                <div class="absolute bottom-16 right-24 w-5 h-14 bg-green-600 rounded-full"></div>
+                
+                <!-- Birds -->
+                <div class="absolute top-8 right-12">
+                    <i class="fas fa-dove text-gray-500 text-lg"></i>
+                </div>
+                <div class="absolute top-12 right-20">
+                    <i class="fas fa-dove text-gray-500 text-lg"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white">
+        <div class="container mx-auto px-4 py-8 sm:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <!-- Column 1 -->
+                <div class="lg:col-span-1 sm:col-span-2">
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">গুরুত্বপূর্ণ লিঙ্ক</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">বাংলাদেশ জাতীয় তথ্য বাতায়ন</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">ভূমি মন্ত্রণালয়</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">তথ্য অধিদপ্তর (পিআইডি)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">অভিযোগ প্রতিকার ব্যবস্থা</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">grs@cabinet.gov.bd</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 2 -->
+                <div class="lg:col-span-1 sm:col-span-2">
+                    <ul class="space-y-2 mt-8 sm:mt-12">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">গোপনীয়তা নীতি</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">সাধারণ জিজ্ঞাসা</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                            <span class="text-sm">যোগাযোগ</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div class="lg:col-span-1 sm:col-span-1">
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">পরিকল্পনা ও বাস্তবায়নে</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-seedling text-white text-sm"></i>
+                            </div>
+                            <div class="text-sm">
+                                <div>জনবান্ধব ভূমিসেবা অটোমেশন</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gray-600 rounded flex items-center justify-center">
+                                <i class="fas fa-building text-white text-sm"></i>
+                            </div>
+                            <div class="text-sm">
+                                <div>ভূমি ব্যবস্থাপনা অটোমেশন প্রকল্প</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-300 mt-2">ভূমি মন্ত্রণালয়</div>
+                    </div>
+                </div>
+                
+                <!-- Column 4 -->
+                <div class="lg:col-span-1 sm:col-span-1">
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">অ্যাপ ডাউনলোড করুন</h4>
+                    <div class="space-y-3">
+                        <button class="w-full bg-gray-800 text-white py-2 px-4 rounded text-sm hover:bg-gray-700">
+                            GET IT ON Google Play
+                        </button>
+                        <button class="w-full bg-gray-800 text-white py-2 px-4 rounded text-sm hover:bg-gray-700">
+                            Download on the App Store
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Column 5 -->
+                <div class="lg:col-span-1 sm:col-span-2 lg:col-span-1">
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">সামাজিক যোগাযোগ</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-gray-600">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Row -->
+            <div class="border-t border-green-700 pt-8">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-sm text-gray-300">Mysoftheaven (BD) Ltd.</div>
+                        <div class="text-sm text-gray-300">business automation</div>
+                        <div class="text-sm text-gray-300">OLIVINE LIMITED</div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-300">কারিগরি সহায়তায়</span>
+                        <div class="text-sm text-gray-300">Parkway Technology Ltd</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-300">
+                        কপিরাইট ©২০২৫ ভূমি ব্যবস্থাপনা অটোমেশন প্রকল্প।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach((slide, i) => {
+                slide.style.opacity = i === index ? '1' : '0';
+            });
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-green-800', i === index);
+                dot.classList.toggle('bg-gray-300', i !== index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance carousel every 4 seconds
+        setInterval(nextSlide, 4000);
+        
+        // Manual dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Initialize carousel
+        showSlide(0);
+        
+        // FAQ functionality
+        function toggleFAQ(index) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const currentItem = faqItems[index];
+            const isExpanded = currentItem.classList.contains('bg-white');
+            
+            // Close all FAQ items first
+            faqItems.forEach((item, i) => {
+                if (i !== index) {
+                    item.className = 'faq-item bg-green-800 text-white p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors';
+                    item.innerHTML = item.querySelector('span').textContent + ' <i class="fas fa-plus text-xl"></i>';
+                }
+            });
+            
+            // Toggle current item
+            if (isExpanded) {
+                // Collapse
+                currentItem.className = 'faq-item bg-green-800 text-white p-6 rounded-lg flex items-center justify-between cursor-pointer hover:bg-green-900 transition-colors';
+                currentItem.innerHTML = currentItem.querySelector('span').textContent + ' <i class="fas fa-plus text-xl"></i>';
+            } else {
+                // Expand
+                if (index === 1) {
+                    // Special case for the hotline number FAQ
+                    currentItem.className = 'faq-item bg-white text-gray-800 p-6 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors';
+                    currentItem.innerHTML = `
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg">ভূমি সেবা হটলাইন নম্বর কোনটি?</span>
+                            <i class="fas fa-times text-xl"></i>
+                        </div>
+                        <div class="text-lg text-gray-800">১৬১২২</div>
+                    `;
+                } else {
+                    // Generic expansion for other FAQs
+                    currentItem.className = 'faq-item bg-white text-gray-800 p-6 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors';
+                    const questionText = currentItem.querySelector('span').textContent;
+                    currentItem.innerHTML = `
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg">${questionText}</span>
+                            <i class="fas fa-times text-xl"></i>
+                        </div>
+                        <div class="text-lg text-gray-800">এই প্রশ্নের উত্তর এখানে প্রদর্শিত হবে।</div>
+                    `;
+                }
+            }
+        }
+        
+        // Make toggleFAQ available globally
+        window.toggleFAQ = toggleFAQ;
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Make toggleMobileMenu available globally
+        window.toggleMobileMenu = toggleMobileMenu;
+        
+        // Mobile submenu toggle
+        function toggleMobileSubmenu(menuId) {
+            const submenu = document.getElementById(menuId);
+            const arrow = document.getElementById(menuId.replace('-mobile', '-arrow'));
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                arrow.classList.remove('fa-chevron-down');
+                arrow.classList.add('fa-chevron-up');
+            } else {
+                submenu.classList.add('hidden');
+                arrow.classList.remove('fa-chevron-up');
+                arrow.classList.add('fa-chevron-down');
+            }
+        }
+        
+        // Make toggleMobileSubmenu available globally
+        window.toggleMobileSubmenu = toggleMobileSubmenu;
+    </script>
+</body>
+</html>
